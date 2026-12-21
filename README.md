@@ -1,6 +1,6 @@
 # SecureX ML
 
-**Graduation project · 21 December 2026** · [Android application](https://github.com/zyadmohamedse/securex-app/tree/2527a8c1c405ab5fbc45f033ac622e1e2422b7db) · [Research decisions](research/README.md) · [Experiment register](research/register.md)
+**Graduation project · 21 December 2026** · [Android application](https://github.com/zyadmohamedse/securex-app/tree/a34e0dd59f748c8eb7acddb3ac0b30440930ba6c) · [Research decisions](research/decisions.md) · [Confusion matrices](research/README.md) · [Experiment register](research/register.md)
 
 SecureX investigates how much phishing an Android phone can identify locally and how often legitimate content triggers a warning. The Android repository owns the UI, permissions, application policy and tests. This repository preserves the selected scorers, the optional URL reputation service, aggregate evidence and selected research source.
 
@@ -37,6 +37,8 @@ python -m unittest backend.test_webrisk_service
 ```
 
 The checks parse Python sources, verify [asset hashes](checksums.json), recompute reported rates from counts, compile both Java runners and initialize them with zero records. They do not measure predictive performance. For Android build instructions use the linked application repository.
+
+With both repositories checked out side by side, run `python tests/compare_android.py ../securex-app` from this directory. The optional check compares eight Java implementations after normalizing line endings and ten packaged assets byte for byte. Use the linked Android revision for the December snapshot.
 
 The source under src and experiments is a selection of historical implementations. Some imports, private preprocessing workspaces, model checkpoints and original data are intentionally absent. Full retraining and independent dataset replay require those materials. This snapshot supports artifact verification, scorer inspection and independent arithmetic checks.
 
