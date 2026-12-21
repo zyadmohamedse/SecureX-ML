@@ -1,0 +1,33 @@
+{
+  "engine": "url-local-4",
+  "models": {
+    "https": {
+      "threshold": 0.725153603185238,
+      "features": 22,
+      "trees": 80
+    },
+    "http": {
+      "threshold": 0.918592338307094,
+      "features": 44,
+      "trees": 120
+    }
+  },
+  "sha256": {
+    "tree.txt": "56c90f55f074e67de73da2b5219e383ee3062bc991469cf20bb6e2d8f8678f6e",
+    "lexical.bin": "3b273baef5b4f0b8e7d97d9e89778d3e0b9e0126aae38b12dd75d300640812d1",
+    "cnn.bin": "4fd8bdaec26c014ba1003585174ca1d9ab229b677f0743ec3fb50343574cdd8b",
+    "suffixes.dat": "a7a4f0d28db423a0b198c0c68fb0f0dd0371aec76e5b77d6c154648e52a9b00d",
+    "policy.bin": "dd1a50fd7396569bf1aa6232f6ef33d91e7658b9d63d355cf1a7f42de0d74527"
+  },
+  "cycle": 19,
+  "chosen": {
+    "http": [
+      "lexical",
+      0.03179211206459815
+    ],
+    "https": [
+      "blend61",
+      0.3337775329257405
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# No third-party Python packages are needed for the offline verification suite.
+# The hosted service has a separate dependency file in backend/cloud-requirements.txt.

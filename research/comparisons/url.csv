@@ -1,0 +1,5 @@
+mode,version,n,phish,benign,correct,tp,fp,accuracy,recall,fpr
+local,previous,8000,4000,4000,6676,2737,52,83.45,68.43,1.30
+local,cycle19,8000,4000,4000,6964,3014,41,87.05,75.35,1.03
+combined,previous,11244,3655,7589,10644,3156,61,94.66,86.35,0.80
+combined,cycle19,11244,3655,7589,10675,3177,52,94.94,86.92,0.69
