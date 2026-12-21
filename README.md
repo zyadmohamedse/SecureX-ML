@@ -1,6 +1,6 @@
 # SecureX ML
 
-**Graduation project · 21 December 2026** · [Android application](https://github.com/zyadmohamedse/securex-app/tree/a34e0dd59f748c8eb7acddb3ac0b30440930ba6c) · [Research decisions](research/decisions.md) · [Confusion matrices](research/README.md) · [Experiment register](research/register.md)
+**Graduation project · 21 December 2026** · [Android application](https://github.com/zyadmohamedse/securex-app/tree/9cc04c3ab1d2eef1d17b5be29388127ce60e39c1) · [Research decisions](research/decisions.md) · [Confusion matrices](research/README.md) · [Experiment register](research/register.md)
 
 SecureX investigates how much phishing an Android phone can identify locally and how often legitimate content triggers a warning. The Android repository owns the UI, permissions, application policy and tests. This repository preserves the selected scorers, the optional URL reputation service, aggregate evidence and selected research source.
 
@@ -10,6 +10,8 @@ SecureX investigates how much phishing an Android phone can identify locally and
 | [URL with archived reputation · Cycle 19](url/evaluation/) | 11,244 | 94.94% | 86.92% | 0.69% |
 | [SMS review or high · scorer 124](sms/evaluation/) | 3,507 | 90.59% | 84.74% | 6.06% |
 | [SMS high only · scorer 124](sms/evaluation/) | 3,507 | 68.23% | 13.22% | 0.22% |
+
+[Stage 127](sms/evaluation/) separates manual review from automatic alerts. Manual high risk caught 199 phishing cases with nine false warnings. The existing automatic threshold still caught 169 with five false warnings. Review-or-high recall stayed at 84.74% on the main panel. The chart and table show the earlier scorer baseline.
 
 The URL panels differ. Their scores cannot isolate the benefit of reputation. The SMS rows share a reused development panel. High risk qualifies for an automatic warning in the opt-in graduation debug build. Most phishing cases missed that threshold. Release uses rules and link checks without the trained SMS detector.
 

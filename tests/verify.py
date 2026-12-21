@@ -36,6 +36,12 @@ def verify_counts():
         for key, value in dict(accuracy=(tp+tn)/n, precision=tp/(tp+fp), recall=tp/pos,
                                f1=2*tp/(2*tp+fp+fn), nonphish_per1000=10*fp/(fp+tn)).items():
             check(abs(float(r[key])-100*value) < .0051, key)
+    manual = rows("manual127.csv")
+    check(sorted(r["language"] for r in manual) == ["en", "msa"], "manual languages")
+    for key, expected in dict(n=3507, phishing=1278, automatic_high=174, manual_high=208,
+                              manual_high_tp=199, manual_review_or_high_tp=1083,
+                              manual_unknown=2274).items():
+        check(sum(int(r[key]) for r in manual) == expected, key)
     for r in rows("url.csv"):
         check(int(r["phish"]) + int(r["benign"]) == int(r["n"]), "panel")
         for a, b, key in [("correct", "n", "accuracy"), ("tp", "phish", "recall"),

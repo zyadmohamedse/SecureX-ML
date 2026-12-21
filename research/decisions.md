@@ -43,5 +43,6 @@ Combined binary accuracy held at 95.31%. The extra classifier added one catch an
 | 123 | Cautious labeling added 30 correct commercial labels without removing warnings in replay. The broader variant labeled 52 phishing cases and 12 routine cases as commercial. Keep the phishing decisions of 121. |
 | [124](comparisons/summary124.csv) | Use separate review and high-risk thresholds. Falling from 135 to five false warnings also lost 914 detections. |
 | [125](../sms/evaluation/) | Reuse the weights for Android debug evaluation. Keep automatic alerts opt-in. Carrier reliability and power consumption need more evidence. |
+| [127](comparisons/manual127.csv) | Move 30 more phishing cases into manual high risk with four additional false warnings. Preserve the automatic threshold. |
 
-These are transcribed aggregate results from the E39 checkpoint, local Cycle 19 and 20 reports and SMS 122–125 records. The comparisons reuse data. They explain selection and cannot substitute for a fresh blinded evaluation.
+These are transcribed aggregate results from the E39 checkpoint, local Cycle 19 and 20 reports and SMS 122–127 records. The comparisons reuse data. They explain selection and cannot substitute for a fresh blinded evaluation.

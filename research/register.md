@@ -86,3 +86,5 @@ The index follows the available numbered research reports. A range represents a 
 | SMS | 124-integration | SecureX SMS · Graduation integration 124 |
 | SMS | 124-usability | SecureX SMS · Usability and hardware record |
 | SMS | 125-integration | SecureX graduation build · SMS integration and field checks |
+| SMS | 126 | Trace text scoring, verdict policy and UI guidance |
+| SMS | 127 | Separate manual decisions and opt-in alerts without retraining |

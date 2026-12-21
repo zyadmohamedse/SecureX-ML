@@ -36,7 +36,18 @@ public final class Local124 {
     private static double margin(double[] z,int offset,int cls){
         return z[offset+cls]-Math.max(z[offset+(cls+1)%3],z[offset+(cls+2)%3]);
     }
-    public int run(String message){
+    // Keep alert eligibility on the original, conservative path.
+    public int run(String message){ return classify(message,false); }
+    public int manual(String message){ return classify(message,true); }
+
+    private static final Pattern THEFT=term("steal your (?:money|password|funds|account|identity|credentials)|take over your account|سرقه (?:اموالك|حسابك|مالك|بياناتك)|لاسرق (?:اموالك|حسابك|مالك|بياناتك)");
+    private static final Pattern EDUCATION=term("example|training|scammers?|fraudsters?|scam|can steal|could steal|may steal|trying to steal|تحذير|مثال|تدريب|توعيه|المحتالون|قد يسرق");
+    private static final Pattern SIGN_IN=term("login|log in|sign in|سجل الدخول|سجل دخولك|تسجيل الدخول|تسجيل دخول|log on");
+    private static final Pattern ROUTINE=term("has been credited|was debited|payment completed|transaction completed|payment receipt|appointment is scheduled|appointment reminder|meeting is scheduled|order has been delivered|تم خصم|تم ايداع|تم الدفع بنجاح|تم السداد بنجاح|تم تسليم طلبك|تم حجز موعدك|تذكير بموعدك");
+    private static final Pattern SCHEDULE=term("opens|closes|starts|ends|meeting|appointment|تفتح|تغلق|يبدا|ينتهي|موعد|الاجتماع");
+    private static final Pattern WHEN=term("today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|اليوم|غدا|الساعه");
+    private static final Pattern FOLLOW_UP=term("visit|open|tap|send|share|provide|request|download|collect|claim|text|forward|respond|contact|code|password|pin|otp|ارسل|افتح|اضغط|شارك|حمل|تواصل|رمز|كلمه المرور");
+    private int classify(String message,boolean manual){
         if(message==null||message.length()>6000||message.trim().isEmpty())return UNKNOWN;
         String s=MARKS.matcher(Normalizer.normalize(message,Normalizer.Form.NFKC).toLowerCase(Locale.ROOT)).replaceAll("").replace('ٱ','ا');
         s=LINK.matcher(s).replaceAll(" urlmark ");
@@ -58,6 +69,21 @@ public final class Local124 {
         int flags=2|(model?1:0)|(sale?4:0)|(protect?8:0)|(request?16:0)|(!neg&&!receipt?32:0)|
             (neg||receipt?64:0)|(link?128:0)|(contact?256:0)|(direct?512:0)|(secret?1024:0);
         int risk=bridge.review(prior,bits,flags);
+        if(manual){
+            // Manual review weighs the requested action separately from interruption cost.
+            boolean caution=neg||EDUCATION.matcher(s).find();
+            boolean theft=(action||secret||SIGN_IN.matcher(s).find())&&THEFT.matcher(s).find();
+            boolean corroborated=risk==1&&local>0&&external>0;
+            if(!caution&&!sale&&!receipt&&(theft||
+                (corroborated&&(direct||(link&&action&&mixed>1)))))return HIGH;
+            if(risk==1||risk==3||(!neg&&(direct||theft||(SIGN_IN.matcher(s).find()&&link))))return REVIEW;
+            // Ordinary-looking text alone is not enough to reassure on unfamiliar templates.
+            boolean routine=ROUTINE.matcher(s).find()||
+                (SCHEDULE.matcher(s).find()&&WHEN.matcher(s).find());
+            if(risk==0&&routine&&!request&&!SIGN_IN.matcher(s).find()&&!protect&&!sale&&!caution&&
+                !FOLLOW_UP.matcher(s).find()&&margin(x,0,0)>0&&margin(x,6,0)>0)return LOW;
+            return UNKNOWN;
+        }
         boolean directedLink=link&&action&&mixed>1.25&&local>1&&external>1;
         if(!neg&&!receipt&&(direct||directedLink)&&risk==1&&local>.5&&external>.5&&!sale)return HIGH;
         if(risk==1||risk==3||(!neg&&direct))return REVIEW;
